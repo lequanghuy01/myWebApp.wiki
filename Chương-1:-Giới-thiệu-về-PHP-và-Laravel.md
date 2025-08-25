@@ -45,7 +45,7 @@ https://www.coursera.org/learn/laravel-framework-and-php/home/module/1
  - do while: Lặp ít nhất một lần.
    do { /* ... */ } while ($number < 10);
 
-*1.4 Hàm *
+*1.4 Hàm*
 * Định nghĩa hàm
 Dùng từ khóa function:
 
