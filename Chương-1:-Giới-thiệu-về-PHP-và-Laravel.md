@@ -46,9 +46,11 @@ switch ($ngay) {
 for ($i=1; $i<=5; $i++) {
     echo $i."<br>";
 }
+
 ### 1.4 Hàm
 - Hàm trong PHP là một khối mã có thể tái sử dụng, giúp tổ chức mã và thực hiện các tác vụ cụ thể.
 - PHP cung cấp nhiều hàm tích hợp sẵn và cho phép người dùng định nghĩa hàm riêng để tối ưu hóa mã nguồn.
+
 ### 1.5 Vai trò của PHP trong phát triển lập trình web
 - PHP đóng vai trò quan trọng trong việc phát triển các ứng dụng web động, cho phép lập trình viên tạo ra các trang web tương tác và có khả năng xử lý dữ liệu từ người dùng.
 - Với khả năng kết nối dễ dàng đến các cơ sở dữ liệu như MySQL, PHP giúp lưu trữ và truy xuất dữ liệu một cách hiệu quả, từ đó tạo ra các ứng dụng như hệ thống quản lý nội dung, thương mại điện tử, và nhiều loại ứng dụng web khác.
