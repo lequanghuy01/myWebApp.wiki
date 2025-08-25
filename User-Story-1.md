@@ -2,10 +2,8 @@
 ## Chương 1: Giới thiệu về PHP và Lavravel khóa Coursera (Khóa 1)
 https://www.coursera.org/learn/laravel-framework-and-php/home/module/1
 ### 1.1 Giới thiệu PHP 
-- PHP viết tắt của Hypertext Preprocessor.
-- Là ngôn ngữ lập trình kịch bản (scripting language) phía máy chủ (server-side).
-- Được dùng chủ yếu để tạo và phát triển các ứng dụng web động (dynamic websites).
-
+ - PHP là một ngôn ngữ lập trình phía máy chủ, được sử dụng rộng rãi để phát triển các ứng dụng web động.
+ - Nó có khả năng tương tác với cơ sở dữ liệu và hỗ trợ nhiều tính năng mạnh mẽ cho việc xây dựng trang web.
 ### 1.2 Cú pháp PHP
 Mã PHP được đặt trong cặp thẻ như sau:
 ```
