@@ -132,31 +132,6 @@ echo chao("Minh");
 PHP cũng hỗ trợ hàm ẩn danh (anonymous functions) và các hàm callback.
 
 ### 1.5 Vai trò của PHP trong phát triển ứng dụng Web
-PHP giữ vai trò cốt lõi trong lập trình web phía server, cụ thể:
-
-Xử lý dữ liệu từ biểu mẫu (form) người dùng.
-
-Kết nối và thao tác với cơ sở dữ liệu.
-
-Control/Điều khiển nôi dung động (dynamic content) từ CSDL về View hoặc từ View về Model (CSDL).
-
-Xử lý các nghiệp vụ phát triển phần mềm: 
-Ví dụ: 
-
-+ Xử lý xác thực, định dạnh và phần quyền người dùng (login, register).
-+ CRUD
-+ Phân tích xử lý nghiệp vụ doanh nghiệp (business logic)
-
-Tích hợp dễ dàng với các framework Frontend, HTML, CSS, JavaScript.
-
-Tạo API hoặc làm việc với JSON, XML.
-
-PHP thường được sử dụng để xây dựng các hệ thống như:
-
-Website thương mại điện tử
-
-Hệ quản trị nội dung (CMS) như WordPress, Joomla
-
-Diễn đàn (forums), mạng xã hội
-
-Web service, RESTful API
+ - PHP đóng vai trò quan trọng trong việc phát triển các ứng dụng web động, cho phép lập trình viên tạo ra các trang web tương tác và có khả năng xử lý   dữ liệu từ người dùng.
+ - Với khả năng kết nối dễ dàng đến các cơ sở dữ liệu như MySQL, PHP giúp lưu trữ và truy xuất dữ liệu một cách hiệu quả, từ đó tạo ra các ứng dụng như hệ thống quản lý nội dung, thương mại điện tử, và nhiều loại ứng dụng web khác.
+ - PHP cũng hỗ trợ nhiều framework mạnh mẽ như Laravel, giúp tăng tốc độ phát triển và cải thiện chất lượng mã nguồn, đồng thời cung cấp các tính năng bảo mật và hiệu suất cao.
