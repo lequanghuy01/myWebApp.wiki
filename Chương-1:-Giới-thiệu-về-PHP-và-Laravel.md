@@ -28,6 +28,8 @@ Nhiều dòng: /* chú thích nhiều dòng */
  * đây là chú thích nhiều dòng
  */
 
+---
+
 ### 1.3 Cấu trúc điều khiển 
 PHP hỗ trợ đầy đủ cấu trúc điều khiển giống C/Java:
 - If - else
@@ -47,6 +49,7 @@ for ($i=1; $i<=5; $i++) {
     echo $i."<br>";
 }
 
+---
 
 ### 1.4 Hàm
 Hàm là khối mã thực hiện một nhiệm vụ cụ thể, có thể tái sử dụng.
