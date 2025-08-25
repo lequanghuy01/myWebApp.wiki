@@ -1,94 +1,164 @@
-### Chương 1: Giới thiệu về PHP và Lavravel khóa Coursera (Khóa 1)
+# **PhP programming**
+## Chương 1: Giới thiệu về PHP và Lavravel khóa Coursera (Khóa 1)
 https://www.coursera.org/learn/laravel-framework-and-php/home/module/1
+### 1.1 Giới thiệu PHP 
+- PHP viết tắt của Hypertext Preprocessor.
+- Là ngôn ngữ lập trình kịch bản (scripting language) phía máy chủ (server-side).
+- Được dùng chủ yếu để tạo và phát triển các ứng dụng web động (dynamic websites).
 
-*1.1 Giới thiệu về PHP*
-* PHP là một ngôn ngữ lập trình kịch bản mã nguồn mở, chiếm 40% thị phần trong phát triển website.
-* Nó cho phép lập trình phía máy chủ và có một hệ sinh thái thư viện rộng lớn cùng với sự hỗ trợ từ cộng đồng.
+### 1.2 Cú pháp PHP
+Mã PHP được đặt trong cặp thẻ như sau:
+```
+<?php
 
-*1.2 Cú pháp PHP*
-* PHP Tags: Mỗi chương trình PHP bắt đầu và kết thúc bằng các thẻ PHP. Thẻ bắt đầu là <?php và thẻ kết thúc là ?>.
+```
 
-* Inbuilt Function: Ví dụ, để in thông tin máy chủ, bạn có thể sử dụng hàm phpinfo().
+Khai báo biến
 
-* Sử dụng echo: Để in ra một chuỗi văn bản, bạn sử dụng lệnh echo. Ví dụ:
++ Biến bắt đầu với ký hiệu $, ví dụ: $ten = "phenikaa";
++ Câu lệnh kết thúc bằng dấu ;
 
-* echo "Great things are under construction.";
-* Comments: Bạn có thể thêm chú thích vào mã của mình:
+```
+$ten = "Phenikaa";
+```
 
-* Chú thích một dòng: Sử dụng // hoặc #.
-* Chú thích nhiều dòng: Sử dụng /* ... */.
-* Biến: Mỗi biến trong PHP bắt đầu bằng dấu $. Ví dụ:
 
-* $message = "Great things are under construction.";
-* Câu lệnh điều kiện: Sử dụng if, else if, và else để kiểm tra điều kiện. Ví dụ:
- if ($number > 50) {
-    echo "Number is greater than 50.";
- } else {
-     echo "Number is less than or equal to 50.";
- }
 
-*1.3 Cấu trúc điều khiển*
-* Câu lệnh điều kiện (if, else if, else):
-  - Kiểm tra điều kiện và thực hiện mã tương ứng.
-  - if ($number > 50) { /* ... / } else { / ... */ }
+Chú thích:
 
-* Câu lệnh switch:
++ Một dòng: // đây là chú thích
 
- - Kiểm tra một biến với nhiều giá trị khác nhau.
- - switch ($color) { case "red": /* ... */ break; }
++ Nhiều dòng: /* chú thích nhiều dòng */
 
-* Vòng lặp (for, while, do while):
- - for: Lặp với số lần xác định.
-   for ($i = 0; $i < 5; /* ... */) {}
- - while: Lặp khi điều kiện đúng.
-   while ($number < 10) { /* ... */ }
- - do while: Lặp ít nhất một lần.
-   do { /* ... */ } while ($number < 10);
+  ```
+  //đây là chú thích một dòng
+  /*
+   * đây là chú thích nhiều dòng
+   */
+  
+  ```
 
-*1.4 Hàm*
-* Định nghĩa hàm
-Dùng từ khóa function:
+### 1.3 Cấu trúc điều khiển
+PHP hỗ trợ đầy đủ các cấu trúc điều khiển như các ngôn ngữ lập trình phổ biến khác:
 
-function sayHello() {
-    echo "Hello, World!";
+#### if .. elseif ...else
+
+Câu lệnh điều kiện: 
+
+```
+if ($tuoi >= 18)
+  { echo "Đã đủ tuổi."; }
+elseif ($tuoi == 17)
+  { echo "Gần đủ tuổi."; }
+else
+  { echo "Chưa đủ tuổi."; }
+
+```
+#### Loop : For / while /do...while
+
+Câu lệnh lặp: // for 
+```
+for ($i = 0; $i < 5; $i++)
+    { echo $i; }
+
+```
+
+// while
+
+```
+
+while $i = 0;
+while ($i < 5)
+{
+  echo $i;
+  $i++;
 }
 
-* Gọi hàm
-Chỉ cần gọi tên hàm kèm dấu ngoặc ():
+```
 
-sayHello(); 
-// Kết quả: Hello, World!
+// do...while
+```
 
-* Hàm có tham số
-Truyền giá trị vào hàm qua tham số:
 
-function greet($name) {
-    echo "Hello, $name!";
+$i = 0;
+do {
+  echo $i;
+  $i++;
 }
-greet("Alice"); 
-// Kết quả: Hello, Alice!
+while ($i < 5);
 
-* Hàm trả về giá trị
-Dùng từ khóa return để trả về kết quả:
+```
 
-function add($a, $b) {
-    return $a + $b;
+//Re nhanh switch..case
+
+
+switch...case: 
+```
+$ngay = "thu hai";
+switch ($ngay)
+{ case "thu hai":
+  echo "Hôm nay là đầu tuần.";
+  break;
+
+  case "thu ba":
+  echo "Hôm nay là thứ 3.";
+  break;
+
+  default: echo "Không rõ ngày.";
 }
-$result = add(5, 10); 
-// $result = 15
 
-*1.5 Vai trò của PHP trong phát triển ứng dụng web*
-* Lập trình phía máy chủ:
-PHP là một ngôn ngữ lập trình phía máy chủ, có nghĩa là mã PHP được thực thi trên máy chủ và kết quả được gửi đến trình duyệt của người dùng. Điều này cho phép tạo ra các trang web động, nơi nội dung có thể thay đổi dựa trên tương tác của người dùng.
+```
+### 1.4 Hàm trong PHP
 
-* Tương tác với cơ sở dữ liệu:
-PHP dễ dàng kết nối và tương tác với các hệ quản trị cơ sở dữ liệu như MySQL, PostgreSQL, và SQLite. Điều này cho phép các ứng dụng web lưu trữ, truy xuất và quản lý dữ liệu một cách hiệu quả.
++ Giống Methods trong Class
++ Hàm là khối mã thực hiện một nhiệm vụ cụ thể, tái sử dụng.
 
-* Hỗ trợ phát triển nhanh:
-Với nhiều framework như Laravel, CodeIgniter, và Symfony, PHP giúp tăng tốc quá trình phát triển ứng dụng web. Các framework này cung cấp các công cụ và thư viện sẵn có, giúp lập trình viên tiết kiệm thời gian và công sức.
+Ví dụ: 
+```
+function chao($ten)
+{
+   return "Xin chào, " . $ten;
 
-* Tính linh hoạt và dễ học:
-PHP có cú pháp đơn giản và dễ hiểu, giúp người mới bắt đầu dễ dàng tiếp cận. Nó cũng hỗ trợ lập trình hướng đối tượng, giúp tổ chức mã một cách hiệu quả.
+}
 
-* Cộng đồng lớn và tài nguyên phong phú:
-PHP có một cộng đồng lớn và nhiều tài nguyên học tập, từ tài liệu, diễn đàn đến các khóa học trực tuyến. Điều này giúp lập trình viên dễ dàng tìm kiếm sự hỗ trợ và giải pháp cho các vấn đề gặp phải.
+```
+
+echo chao("Minh");
+
+Đặc điểm:
+
++ Có thể có hoặc không tham số.
+
++ Có thể trả về giá trị bằng return.
+
+PHP cũng hỗ trợ hàm ẩn danh (anonymous functions) và các hàm callback.
+
+### 1.5 Vai trò của PHP trong phát triển ứng dụng Web
+PHP giữ vai trò cốt lõi trong lập trình web phía server, cụ thể:
+
+Xử lý dữ liệu từ biểu mẫu (form) người dùng.
+
+Kết nối và thao tác với cơ sở dữ liệu.
+
+Control/Điều khiển nôi dung động (dynamic content) từ CSDL về View hoặc từ View về Model (CSDL).
+
+Xử lý các nghiệp vụ phát triển phần mềm: 
+Ví dụ: 
+
++ Xử lý xác thực, định dạnh và phần quyền người dùng (login, register).
++ CRUD
++ Phân tích xử lý nghiệp vụ doanh nghiệp (business logic)
+
+Tích hợp dễ dàng với các framework Frontend, HTML, CSS, JavaScript.
+
+Tạo API hoặc làm việc với JSON, XML.
+
+PHP thường được sử dụng để xây dựng các hệ thống như:
+
+Website thương mại điện tử
+
+Hệ quản trị nội dung (CMS) như WordPress, Joomla
+
+Diễn đàn (forums), mạng xã hội
+
+Web service, RESTful API
