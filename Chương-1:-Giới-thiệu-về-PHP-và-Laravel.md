@@ -1,5 +1,6 @@
 Welcome to the myWebApp wiki!
 Chương 1: Giới thiệu về PHP và Laravel
+https://www.coursera.org/learn/laravel-framework-and-php/home/module/1
 Khoá Coursera (Khóa 1):
 
 Module 1:
@@ -7,8 +8,26 @@ Module 1:
 - PHP là một ngôn ngữ lập trình phía máy chủ, được sử dụng rộng rãi để phát triển các ứng dụng web động.
 - Nó có khả năng tương tác với cơ sở dữ liệu và hỗ trợ nhiều tính năng mạnh mẽ cho việc xây dựng trang web.
 1.2 Cú pháp PHP
-- Cú pháp của PHP tương tự như các ngôn ngữ lập trình khác, với các biến, kiểu dữ liệu và cấu trúc cơ bản.
-- PHP sử dụng dấu chấm phẩy (;) để kết thúc câu lệnh và có thể nhúng mã PHP vào HTML.
+Mã PHP được đặt trong cặp thẻ như sau:
+
+<?php
+
+Khai báo biến
+
+Biến bắt đầu với ký hiệu $, ví dụ: $ten = "phenikaa";
+Câu lệnh kết thúc bằng dấu ;
+$ten = "Phenikaa";
+Chú thích:
+
+Một dòng: // đây là chú thích
+
+Nhiều dòng: /* chú thích nhiều dòng */
+
+//đây là chú thích một dòng
+/*
+ * đây là chú thích nhiều dòng
+ */
+
 1.3 Cấu trúc điều khiển 
 PHP hỗ trợ đầy đủ cấu trúc điều khiển giống C/Java:
 - If - else
