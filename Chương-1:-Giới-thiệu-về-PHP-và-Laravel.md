@@ -71,3 +71,5 @@ PHP cũng hỗ trợ hàm ẩn danh (anonymous functions) và các hàm callback
 - PHP đóng vai trò quan trọng trong việc phát triển các ứng dụng web động, cho phép lập trình viên tạo ra các trang web tương tác và có khả năng xử lý dữ liệu từ người dùng.
 - Với khả năng kết nối dễ dàng đến các cơ sở dữ liệu như MySQL, PHP giúp lưu trữ và truy xuất dữ liệu một cách hiệu quả, từ đó tạo ra các ứng dụng như hệ thống quản lý nội dung, thương mại điện tử, và nhiều loại ứng dụng web khác.
 - PHP cũng hỗ trợ nhiều framework mạnh mẽ như Laravel, giúp tăng tốc độ phát triển và cải thiện chất lượng mã nguồn, đồng thời cung cấp các tính năng bảo mật và hiệu suất cao.
+
+
