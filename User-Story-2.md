@@ -1,12 +1,12 @@
 ## Laravel framework Web (repo Project)
 *Trong User Story 1, ta đã học:
 
-*Cú pháp PHP:
+* Cú pháp PHP:
 
-*PHP
+* PHP
 
-*php echo "Xin chào";
-*Cấu trúc điều khiển: if, for, foreach…
+* php echo "Xin chào";
+* Cấu trúc điều khiển: if, for, foreach…
 
 *Hàm: có thể return hoặc không trả về gì (void).
 
@@ -43,91 +43,91 @@
 *}
 *Vai trò PHP trong web → Laravel tổ chức thành MVC:
 
-*Model: Product, User, Order.
+* Model: Product, User, Order.
 
-*Controller: ProductController, CartController.
+* Controller: ProductController, CartController.
 
-*View: Blade templates (products/index.blade.php).
+**View: Blade templates (products/index.blade.php).
 
 *Ghép nối kiến thức của User Story 1 với minh họa cụ thể từ Project vừa tạo
-🔹 Bước 1: Tạo route trong routes/web.php
+* Bước 1: Tạo route trong routes/web.php
 
-PHP
+* PHP
 
-Route::get('/products', [ProductController::class, 'index']);
-🔹 Bước 2: Tạo Controller
+* Route::get('/products', [ProductController::class, 'index']);
+* Bước 2: Tạo Controller
 
-PHP
+* PHP
 
-<?php
+* <?php
 
-namespace App\Http\Controllers;
+* namespace App\Http\Controllers;
 
-use App\Models\Product;
+* use App\Models\Product;
 
-class ProductController extends Controller
+* class ProductController extends Controller
 
-{
+* {
 
-public function index() {
+* public function index() {
 
-$products = Product::all(); // Lấy dữ liệu từ DB
+* $products = Product::all(); // Lấy dữ liệu từ DB
 
-return view('products.index', compact('products'));
+* return view('products.index', compact('products'));
 
-}
+* }
 
-}
-🔹 Bước 3: Tạo View với Blade
+* }
+* Bước 3: Tạo View với Blade
 
-HTML
+* HTML
 
-<title>Danh sách sản phẩm</title>
+* <title>Danh sách sản phẩm</title>
 
-<h1>Điện thoại & Laptop</h1>
+* <h1>Điện thoại & Laptop</h1>
 
-@foreach($products as $product)
+* @foreach($products as $product)
 
-{{ $product->name }} - {{ number_format($product->price) }} VND
+* {{ $product->name }} - {{ number_format($product->price) }} VND
 
-@endforeach
-Phân tích Project Framework
-Laravel tổ chức project thành 3 phần chính:
+* @endforeach
+* Phân tích Project Framework
+* Laravel tổ chức project thành 3 phần chính:
 
-Model (M)
+* Model (M)
 
-Đại diện cho dữ liệu, ánh xạ tới bảng trong DB.
+* Đại diện cho dữ liệu, ánh xạ tới bảng trong DB.
 
-Ví dụ: Product quản lý bảng products.
+* Ví dụ: Product quản lý bảng products.
 
-Eloquent ORM giúp thao tác dữ liệu ngắn gọn:
+* Eloquent ORM giúp thao tác dữ liệu ngắn gọn:
 
-PHP
+* PHP
 
-$products = Product::all();
-View (V)
+* $products = Product::all();
+* View (V)
 
-Hiển thị giao diện cho người dùng.
+* Hiển thị giao diện cho người dùng.
 
-Dùng Blade Template: dễ nhúng biến, viết cấu trúc điều khiển.
+* Dùng Blade Template: dễ nhúng biến, viết cấu trúc điều khiển.
 
-Ví dụ:
+* Ví dụ:
 
-Blade
+* Blade
 
-{{ $product->name }}
-Controller (C)
+* {{ $product->name }}
+* Controller (C)
 
-Xử lý request, gọi Model lấy dữ liệu, trả về View.
+* Xử lý request, gọi Model lấy dữ liệu, trả về View.
 
-Ví dụ:
+* Ví dụ:
 
-PHP
+* PHP
 
-public function index() {
+* public function index() {
 
-$products = Product::all();
+* $products = Product::all();
 
-return view('products.index', compact('products'));
+* return view('products.index', compact('products'));
 
 *}
