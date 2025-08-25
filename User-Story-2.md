@@ -1,5 +1,5 @@
 ## Laravel framework Web (repo Project)
-*Trong User Story 1, ta đã học:
+* Trong User Story 1, ta đã học:
 
 * Cú pháp PHP:
 
@@ -8,40 +8,40 @@
 * php echo "Xin chào";
 * Cấu trúc điều khiển: if, for, foreach…
 
-*Hàm: có thể return hoặc không trả về gì (void).
+* Hàm: có thể return hoặc không trả về gì (void).
 
-*Vai trò PHP: xử lý logic, tương tác CSDL, quản lý session, tạo API.
+* Vai trò PHP: xử lý logic, tương tác CSDL, quản lý session, tạo API.
 
-*Khi áp dụng vào Project Laravel (web bán điện thoại & laptop):
+* Khi áp dụng vào Project Laravel (web bán điện thoại & laptop):
 
-*Cú pháp PHP → thay bằng Blade Template:
+* Cú pháp PHP → thay bằng Blade Template:
 
-*Blade
+* Blade
 
-*{{ $product->name }}
-*(tương đương với php echo $product->name;)
+* {{ $product->name }}
+* (tương đương với php echo $product->name;)
 
-*Cấu trúc điều khiển → trong Blade:
+* Cấu trúc điều khiển → trong Blade:
 
-*Blade
+* Blade
 
-*@foreach($products as $product)
+* @foreach($products as $product)
 
-*{{ $product->name }} - {{ number_format($product->price) }} VND
+* {{ $product->name }} - {{ number_format($product->price) }} VND
 
-*@endforeach
-*Hàm → chính là các method trong Controller:
+* @endforeach
+* Hàm → chính là các method trong Controller:
 
-*PHP
+* PHP
 
-*public function index() {
+* public function index() {
 
-*$products = Product::all();
+* $products = Product::all();
 
-*return view('products.index', compact('products'));
+* return view('products.index', compact('products'));
 
-*}
-*Vai trò PHP trong web → Laravel tổ chức thành MVC:
+* }
+* Vai trò PHP trong web → Laravel tổ chức thành MVC:
 
 * Model: Product, User, Order.
 
@@ -49,7 +49,7 @@
 
 **View: Blade templates (products/index.blade.php).
 
-*Ghép nối kiến thức của User Story 1 với minh họa cụ thể từ Project vừa tạo
+* Ghép nối kiến thức của User Story 1 với minh họa cụ thể từ Project vừa tạo
 * Bước 1: Tạo route trong routes/web.php
 
 * PHP
@@ -130,4 +130,4 @@
 
 * return view('products.index', compact('products'));
 
-*}
+* }
