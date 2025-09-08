@@ -27,7 +27,7 @@ Route::get('/user', function () {
 ```
 Route trong ứng dụng Web
 
- - thiết lập đường dẫn (https://example.com/home) để bộ điều khiển (Controller) lấy, và hoặc xử lý và hoặc gửi dữ liệu (Model) ra bộ hiển thị (View)
+ - thiết lập đường dẫn để bộ điều khiển (Controller) lấy, và hoặc xử lý và hoặc gửi dữ liệu (Model) ra bộ hiển thị (View)
  - thiết lập đường dẫn để thực hiện yêu cầu từ bộ hiển thị View (tương tác/dữ liệu người dùng) để bộ điều khiển, nhận và gửi các dữ liệu và hoặc thực hiện các logic của doanh nghiệp.
 ### 2.2 Controllers & Views
 Controller: xử lý logic (lấy dữ liệu, xác thực, thao tác DB...).
