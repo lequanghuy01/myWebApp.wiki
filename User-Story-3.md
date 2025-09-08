@@ -1,8 +1,8 @@
-Chương 2 : Laravel Cơ Bản – Routing, Controllers, Views, Migration, Eloquent ORM (Khóa Coursera – Module 2)
+# Chương 2 : Laravel Cơ Bản – Routing, Controllers, Views, Migration, Eloquent ORM (Khóa Coursera – Module 2)
 Khóa học: Laravel Framework and PHP – Coursera
-MODULE 2
+# MODULE 2
 
-2.1 Routing trong Laravel
+### 2.1 Routing trong Laravel
 Routing: quá trình ánh xạ request HTTP tới đoạn code xử lý.
 
 Các file định nghĩa route:
@@ -29,7 +29,7 @@ Chạy server:
 Bash
 
 php artisan serve
-2.2 Controllers & Views
+### 2.2 Controllers & Views
 Controller: xử lý logic (lấy dữ liệu, xác thực, thao tác DB...).
 
 View: phần giao diện hiển thị cho người dùng (HTML/Blade).
@@ -62,7 +62,7 @@ HTML
    <h1>Xin chào {{ $user->name }}</h1>
 </body>
 </html>
-2.3 Database Migration
+### 2.3 Database Migration
 Migration: quản lý cấu trúc CSDL bằng code (tạo bảng, thêm cột...).
 
 Seeder: sinh dữ liệu mẫu (user, product...).
@@ -90,7 +90,7 @@ public function up() {
 public function down() {
     Schema::dropIfExists('users');
 }
-2.4 Eloquent ORM
+### 2.4 Eloquent ORM
 Eloquent: ORM trong Laravel, ánh xạ mỗi bảng DB thành một Model.
 
 Tạo model bằng Artisan:
