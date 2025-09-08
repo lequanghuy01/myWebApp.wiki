@@ -1,15 +1,15 @@
 # Chương 2 : Laravel Cơ Bản – Routing, Controllers, Views, Migration, Eloquent ORM (Khóa Coursera – Module 2)
 Khóa học: Laravel Framework and PHP – Coursera
-# MODULE 2
+## MODULE 2
 
 ### 2.1 Routing trong Laravel
  - Routing: Trong Laravel, Route (tuyến đường) là cơ chế để xác định đường đi của một request từ trình duyệt đến phần xử lý trong ứng dụng. Khi người dùng gõ một URL, Laravel sẽ dựa vào Route để quyết định nên trả về nội dung gì.
 
  - Các file định nghĩa route:
+    
+    + web.php: cho giao diện web (có session, CSRF).
 
- - web.php: cho giao diện web (có session, CSRF).
-
- - api.php: cho API (stateless, thường dùng cho mobile/app).
+    + api.php: cho API (stateless, thường dùng cho mobile/app).
 
 Ví dụ:
 
@@ -25,12 +25,10 @@ Route::get('/user', function () {
     return view('user');
 });
 ```
-Chạy server:
+Route trong ứng dụng Web
 
-Bash
-```
-php artisan serve
-```
+ - thiết lập đường dẫn (https://example.com/home) để bộ điều khiển (Controller) lấy, và hoặc xử lý và hoặc gửi dữ liệu (Model) ra bộ hiển thị (View)
+ - thiết lập đường dẫn để thực hiện yêu cầu từ bộ hiển thị View (tương tác/dữ liệu người dùng) để bộ điều khiển, nhận và gửi các dữ liệu và hoặc thực hiện các logic của doanh nghiệp.
 ### 2.2 Controllers & Views
 Controller: xử lý logic (lấy dữ liệu, xác thực, thao tác DB...).
 
