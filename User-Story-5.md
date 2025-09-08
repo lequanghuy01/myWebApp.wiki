@@ -3,7 +3,7 @@ Khóa học: Laravel Framework and PHP – Coursera
 # MODULE 2
 
 ### 2.1 Routing trong Laravel
- - Routing: Trong Laravel, Route (tuyến đường) là cơ chế để xác định đường đi của một request từ trình duyệt đến phần xử lý trong ứng dụng. Khi người dùng gõ một URL (ví dụ: http://example.com/home), Laravel sẽ dựa vào Route để quyết định nên trả về nội dung gì.
+ - Routing: Trong Laravel, Route (tuyến đường) là cơ chế để xác định đường đi của một request từ trình duyệt đến phần xử lý trong ứng dụng. Khi người dùng gõ một URL, Laravel sẽ dựa vào Route để quyết định nên trả về nội dung gì.
 
  - Các file định nghĩa route:
 
