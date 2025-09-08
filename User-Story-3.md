@@ -3,18 +3,18 @@ Khóa học: Laravel Framework and PHP – Coursera
 # MODULE 2
 
 ### 2.1 Routing trong Laravel
-Routing: quá trình ánh xạ request HTTP tới đoạn code xử lý.
+ - Routing: quá trình ánh xạ request HTTP tới đoạn code xử lý.
 
-Các file định nghĩa route:
+ - Các file định nghĩa route:
 
-web.php: cho giao diện web (có session, CSRF).
+ - web.php: cho giao diện web (có session, CSRF).
 
-api.php: cho API (stateless, thường dùng cho mobile/app).
+ - api.php: cho API (stateless, thường dùng cho mobile/app).
 
 Ví dụ:
 
 PHP
-
+```
 // Route cơ bản
 Route::get('/', function () {
     return "Xin chào Laravel!";
@@ -24,11 +24,13 @@ Route::get('/', function () {
 Route::get('/user', function () {
     return view('user');
 });
+```
 Chạy server:
 
 Bash
-
+```
 php artisan serve
+```
 ### 2.2 Controllers & Views
 Controller: xử lý logic (lấy dữ liệu, xác thực, thao tác DB...).
 
@@ -42,17 +44,18 @@ php artisan make:controller UserController
 Ví dụ Controller:
 
 PHP
-
+```
 class UserController extends Controller {
     public function getUser($id) {
         $user = User::find($id);
         return view('user.profile', ['user' => $user]);
     }
 }
+```
 Ví dụ View (resources/views/user/profile.blade.php):
 
 HTML
-
+```
 <!DOCTYPE html>
 <html>
 <head>
@@ -62,6 +65,7 @@ HTML
    <h1>Xin chào {{ $user->name }}</h1>
 </body>
 </html>
+```
 ### 2.3 Database Migration
 Migration: quản lý cấu trúc CSDL bằng code (tạo bảng, thêm cột...).
 
@@ -77,7 +81,7 @@ php artisan migrate:refresh   # reset lại DB và migrate
 Ví dụ Migration:
 
 PHP
-
+```
 public function up() {
     Schema::create('users', function (Blueprint $table) {
         $table->id();
@@ -90,6 +94,7 @@ public function up() {
 public function down() {
     Schema::dropIfExists('users');
 }
+```
 ### 2.4 Eloquent ORM
 Eloquent: ORM trong Laravel, ánh xạ mỗi bảng DB thành một Model.
 
@@ -101,7 +106,7 @@ php artisan make:model Course
 Ví dụ thao tác Eloquent:
 
 PHP
-
+```
 // Lấy tất cả bản ghi
 $courses = Course::all();
 
@@ -116,7 +121,8 @@ $course->update(['name' => 'Laravel nâng cao']);
 
 // Xóa
 $course->delete();
-Tóm tắt
+```
+### Tóm tắt
 Routing: điều hướng request tới controller hoặc view.
 
 Controller: xử lý logic nghiệp vụ.
