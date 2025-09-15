@@ -1,4 +1,5 @@
 ##Lý thuyết
+
 ###Định nghĩa
 - Views là các template Blade được sử dụng để tạo ra HTML hiển thị cho người dùng.
 Để sử dụng một view trong ứng dụng Laravel, bạn cần trả về nó từ phương thức controller.
