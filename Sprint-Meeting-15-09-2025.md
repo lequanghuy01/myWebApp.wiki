@@ -1,21 +1,38 @@
 # User Story 8: Migration
-- Migration (di chuyển, chuyển đổi) là quá trình chuyển dữ liệu, hệ thống, hoặc nền tảng từ nơi này sang nơi khác — thường với mục tiêu nâng cấp, tối ưu, hoặc thay đổi công nghệ.
 
-### Mục đích chính của migration:
-##Áp dụng thay đổi cấu trúc: Tạo bảng mới, thêm/xóa/cập nhật cột, tạo/chỉnh sửa ràng buộc, index, v.v.
-##Cập nhật dữ liệu: Chuyển đổi giá trị dữ liệu cũ sang định dạng mới, di chuyển dữ liệu giữa các bảng.
-##Đảm bảo tính nhất quán: Đảm bảo rằng cơ sở dữ liệu của tất cả các môi trường (phát triển, kiểm thử, sản xuất) đều ở trạng thái mong muốn và đồng bộ với mã nguồn.
-##Quản lý thay đổi: Theo dõi lịch sử các thay đổi đã được áp dụng cho cơ sở dữ liệu.
-Quá trình migration điển hình:
-Nhà phát triển tạo một file migration mới mô tả các thay đổi cần thực hiện (ví dụ: thêm một cột mới).
-File migration này được kiểm tra và commit vào hệ thống quản lý phiên bản (như Git).
-Khi ứng dụng được triển khai (deploy) lên một môi trường mới, công cụ migration sẽ kiểm tra xem file đó đã được áp dụng chưa.
-Nếu chưa, công cụ sẽ thực thi các lệnh trong file migration để thay đổi cơ sở dữ liệu.
-Công cụ ghi lại rằng migration đó đã được áp dụng (thường vào một bảng đặc biệt trong cơ sở dữ liệu).
-Code exapmle
+**Migration (di chuyển, chuyển đổi)** là quá trình chuyển dữ liệu, hệ thống, hoặc nền tảng từ nơi này sang nơi khác — thường với mục tiêu **nâng cấp, tối ưu, hoặc thay đổi công nghệ**.
+
+---
+
+## 🎯 Mục đích chính của Migration
+
+- **Áp dụng thay đổi cấu trúc:** Tạo bảng mới, thêm/xóa/cập nhật cột, tạo/chỉnh sửa ràng buộc, index, v.v.  
+- **Cập nhật dữ liệu:** Chuyển đổi giá trị dữ liệu cũ sang định dạng mới, di chuyển dữ liệu giữa các bảng.  
+- **Đảm bảo tính nhất quán:** Đảm bảo rằng cơ sở dữ liệu của tất cả các môi trường (phát triển, kiểm thử, sản xuất) đều ở trạng thái mong muốn và đồng bộ với mã nguồn.  
+- **Quản lý thay đổi:** Theo dõi lịch sử các thay đổi đã được áp dụng cho cơ sở dữ liệu.  
+
+---
+
+## ⚙️ Quá trình Migration điển hình
+
+1. Nhà phát triển tạo một **file migration mới** mô tả các thay đổi cần thực hiện (ví dụ: thêm một cột mới).  
+2. File migration này được **kiểm tra và commit** vào hệ thống quản lý phiên bản (như Git).  
+3. Khi ứng dụng được triển khai (deploy) lên môi trường mới, **công cụ migration** sẽ kiểm tra xem file đó đã được áp dụng chưa.  
+4. Nếu chưa, công cụ sẽ **thực thi các lệnh** trong file migration để thay đổi cơ sở dữ liệu.  
+5. Công cụ **ghi lại rằng migration đó đã được áp dụng** (thường vào một bảng đặc biệt trong cơ sở dữ liệu).  
+
+---
+
+##  Code Example
+
+Tạo migration mới:
+
+```bash
 php artisan make:migration create_books_table
+Ví dụ file migration:
 
-
+php
+Sao chép mã
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -44,41 +61,76 @@ return new class extends Migration
         Schema::dropIfExists('books');
     }
 };
-User Story 9: ORM ORM là viết tắt của Object-Relational Mapping (Đối tượng-Quan hệ Mapping).
+```
+# User Story 9: ORM
+ORM (Object-Relational Mapping) là kỹ thuật trong lập trình dùng để thao tác với cơ sở dữ liệu quan hệ bằng cách sử dụng đối tượng hướng đối tượng (OOP), thay vì viết trực tiếp các câu lệnh SQL.
 
-Đây là một kỹ thuật trong lập trình dùng để thao tác với cơ sở dữ liệu quan hệ (RDBMS) bằng cách sử dụng đối tượng hướng đối tượng (OOP), thay vì viết trực tiếp các câu lệnh SQL.
+ Mục tiêu chính của ORM
+Giảm thiểu việc viết SQL thủ công: Thay vì viết các truy vấn INSERT, SELECT, UPDATE, DELETE bằng SQL, lập trình viên thao tác qua đối tượng và phương thức.
 
-Mục tiêu chính của ORM:
+Kết nối liền mạch giữa code và database: ORM đóng vai trò cầu nối giữa thế giới đối tượng (classes, objects) và thế giới quan hệ (tables, rows, columns).
 
-Giảm thiểu hoặc loại bỏ việc viết SQL thủ công: Thay vì viết các truy vấn INSERT, SELECT, UPDATE, DELETE bằng SQL, lập trình viên thao tác với các đối tượng và phương thức trong code của mình.
-Giúp liền mạch giữa code ứng dụng (OOP) và cơ sở dữ liệu (Relational): ORM đóng vai trò cầu nối, chuyển đổi giữa thế giới đối tượng (objects, classes) và thế giới quan hệ (tables, rows, columns).
-Tăng năng suất phát triển: Lập trình viên có thể tập trung vào logic ứng dụng thay vì phải lo lắng quá nhiều về chi tiết cú pháp SQL.
-Tăng tính nhất quán và bảo trì: Thay đổi cấu trúc cơ sở dữ liệu (ví dụ: thêm cột) thường có thể thực hiện thông qua việc thay đổi cấu hình hoặc code ORM, giúp đồng bộ hóa giữa code và database.
-Dễ dàng di chuyển giữa các hệ quản trị cơ sở dữ liệu (DBMS): ORM thường xử lý các khác biệt nhỏ giữa SQL của MySQL, PostgreSQL, SQLite, SQL Server,... giúp ứng dụng có thể dễ dàng chuyển đổi DBMS.
-Cách ORM hoạt động:
+Tăng năng suất phát triển: Tập trung vào logic ứng dụng, không cần lo chi tiết cú pháp SQL.
 
-Định nghĩa Mô hình (Model): Lập trình viên tạo ra các lớp (classes) trong code, thường tương ứng 1-1 với các bảng (tables) trong cơ sở dữ liệu. Các thuộc tính (properties) của lớp tương ứng với các cột (columns) trong bảng. Một đối tượng (instance) của lớp tương ứng với một hàng (row) trong bảng.
-Tạo ánh xạ (Mapping): ORM tự động hoặc thông qua cấu hình, ánh xạ các lớp và thuộc tính trong code sang các bảng và cột trong cơ sở dữ liệu.
-Thao tác đối tượng: Lập trình viên tạo, đọc, cập nhật, xóa các đối tượng của lớp mô hình. ORM sẽ tự động dịch các thao tác này thành các câu lệnh SQL phù hợp và thực thi trên cơ sở dữ liệu.
-Tạo đối tượng mới -> INSERT SQL
-Lấy đối tượng dựa trên ID -> SELECT SQL
-Gán giá trị mới cho thuộc tính đối tượng -> UPDATE SQL (thường tự động khi lưu lại)
-Xóa đối tượng -> DELETE SQL
-Thực hiện:
+Tăng tính nhất quán và bảo trì: Dễ dàng đồng bộ hóa giữa code và database khi thay đổi cấu trúc.
+
+Dễ dàng di chuyển giữa các DBMS: ORM xử lý sự khác biệt giữa MySQL, PostgreSQL, SQLite, SQL Server, ...
+
+ Cách ORM hoạt động
+Định nghĩa Model:
+
+Lập trình viên tạo các class (model) tương ứng với bảng trong CSDL.
+
+Các thuộc tính (properties) của class tương ứng với cột trong bảng.
+
+Một object (instance) tương ứng với một hàng (row).
+
+Tạo ánh xạ (Mapping):
+
+ORM ánh xạ tự động giữa class ↔ bảng, thuộc tính ↔ cột.
+
+Thao tác đối tượng:
+
+ORM dịch các hành động trong code sang câu lệnh SQL tương ứng:
+
+Tạo đối tượng mới → INSERT
+
+Lấy đối tượng dựa trên ID → SELECT
+
+Cập nhật giá trị → UPDATE
+
+Xóa đối tượng → DELETE
+
+ Thực hiện
 Bước 1: key:generate
-Mục đích: Tạo một khóa bí mật (secret key) ngẫu nhiên cho ứng dụng Laravel. Khóa này được sử dụng để mã hóa cookie, tạo token xác thực, v.v. Việc thay đổi khóa này sẽ làm mọi cookie đã lưu trữ trở nên vô hiệu.
-Cách thực hiện: Mở terminal/CMD, cd vào thư mục dự án Laravel của bạn, sau đó chạy lệnh:
+Mục đích: Tạo khóa bí mật (secret key) cho ứng dụng Laravel, dùng cho cookie, token, v.v.
+
+Cách thực hiện:
+
+bash
+Sao chép mã
 php artisan key:generate
-Kết quả: Lệnh này sẽ tạo ra một chuỗi khóa ngẫu nhiên và tự động đặt vào biến môi trường APP_KEY trong file .env. Bạn sẽ thấy thông báo "Application key set successfully.".
+Kết quả: Sinh khóa ngẫu nhiên và thêm vào biến APP_KEY trong file .env.
+
 Bước 2: migrate
-Mục đích: Áp dụng các file migration (đã được tạo trước đó) để tạo hoặc thay đổi cấu trúc bảng trong cơ sở dữ liệu. Đây là nơi bạn định nghĩa các bảng, cột, ràng buộc, v.v.
-Cách thực hiện: Vẫn trong terminal/CMD của dự án, chạy lệnh:
+Mục đích: Áp dụng các file migration để tạo hoặc thay đổi cấu trúc bảng trong cơ sở dữ liệu.
+
+Cách thực hiện:
+
+bash
+Sao chép mã
 php artisan migrate
 Bước 3: db:seed
-Mục đích: Chạy các fileSeeder để chèn dữ liệu mẫu (hoặc dữ liệu ban đầu) vào các bảng trong cơ sở dữ liệu. Seeder thường được dùng để tạo dữ liệu thử nghiệm hoặc các bản ghi cần thiết khi cài đặt ứng dụng.
-Cách thực hiện: bash php artisan db:seed 
-Tóm tắt lệnh:
+Mục đích: Chạy các file Seeder để chèn dữ liệu mẫu hoặc dữ liệu khởi tạo vào CSDL.
 
+Cách thực hiện:
+
+bash
+Sao chép mã
+php artisan db:seed
+📜 Tóm tắt lệnh
+bash
+Sao chép mã
 # 1. Tạo/Thiết lập khóa ứng dụng
 php artisan key:generate
 
@@ -86,20 +138,31 @@ php artisan key:generate
 php artisan migrate
 
 # 3. Chạy các file Seeder để thêm dữ liệu mẫu
+
+```
 php artisan db:seed
-# Hoặc chạy một Seeder cụ thể:
-# php artisan db:seed --class=NameOfYourSeeder
+```
+
+# Hoặc chạy một Seeder cụ thể
+
+```
+php artisan db:seed --class=NameOfYourSeeder
+```
+
 Review
 Read Controller Example
+php
+Sao chép mã
 public function book(){
-        //Read in CRUD
-        $books = Book::All();
+    // Read in CRUD
+    $books = Book::all();
 
-        return view('books', compact('books'));
-    }
-View
+    return view('books', compact('books'));
+}
+View Example
+html
+Sao chép mã
 <div>
-
     {{ $books }}
     <p>===========================================</p>
 
