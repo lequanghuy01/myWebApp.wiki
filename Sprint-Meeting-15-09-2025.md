@@ -109,7 +109,9 @@ Cách thực hiện:
 
 bash
 Sao chép mã
+```
 php artisan key:generate
+```
 Kết quả: Sinh khóa ngẫu nhiên và thêm vào biến APP_KEY trong file .env.
 
 Bước 2: migrate
@@ -119,7 +121,9 @@ Cách thực hiện:
 
 bash
 Sao chép mã
+```
 php artisan migrate
+```
 Bước 3: db:seed
 Mục đích: Chạy các file Seeder để chèn dữ liệu mẫu hoặc dữ liệu khởi tạo vào CSDL.
 
@@ -127,7 +131,9 @@ Cách thực hiện:
 
 bash
 Sao chép mã
+```
 php artisan db:seed
+```
 📜 Tóm tắt lệnh
 bash
 Sao chép mã
