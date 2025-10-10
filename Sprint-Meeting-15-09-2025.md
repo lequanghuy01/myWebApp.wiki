@@ -115,28 +115,23 @@ php artisan key:generate
 Kết quả: Sinh khóa ngẫu nhiên và thêm vào biến APP_KEY trong file .env.
 
 Bước 2: migrate
-Mục đích: Áp dụng các file migration để tạo hoặc thay đổi cấu trúc bảng trong cơ sở dữ liệu.
+- Mục đích: Áp dụng các file migration để tạo hoặc thay đổi cấu trúc bảng trong cơ sở dữ liệu.
 
-Cách thực hiện:
+ -Cách thực hiện:
 
-bash
-Sao chép mã
 ```
 php artisan migrate
 ```
 Bước 3: db:seed
-Mục đích: Chạy các file Seeder để chèn dữ liệu mẫu hoặc dữ liệu khởi tạo vào CSDL.
+- Mục đích: Chạy các file Seeder để chèn dữ liệu mẫu hoặc dữ liệu khởi tạo vào CSDL.
 
-Cách thực hiện:
+- Cách thực hiện:
 
-bash
-Sao chép mã
 ```
 php artisan db:seed
 ```
 📜 Tóm tắt lệnh
-bash
-Sao chép mã
+
 # 1. Tạo/Thiết lập khóa ứng dụng
 php artisan key:generate
 
@@ -158,7 +153,7 @@ php artisan db:seed --class=NameOfYourSeeder
 Review
 Read Controller Example
 php
-Sao chép mã
+
 public function book(){
     // Read in CRUD
     $books = Book::all();
