@@ -103,12 +103,10 @@ Xóa đối tượng → DELETE
 
  Thực hiện
 Bước 1: key:generate
-Mục đích: Tạo khóa bí mật (secret key) cho ứng dụng Laravel, dùng cho cookie, token, v.v.
+- Mục đích: Tạo khóa bí mật (secret key) cho ứng dụng Laravel, dùng cho cookie, token, v.v.
 
-Cách thực hiện:
+- Cách thực hiện:
 
-bash
-Sao chép mã
 ```
 php artisan key:generate
 ```
@@ -117,7 +115,7 @@ Kết quả: Sinh khóa ngẫu nhiên và thêm vào biến APP_KEY trong file .
 Bước 2: migrate
 - Mục đích: Áp dụng các file migration để tạo hoặc thay đổi cấu trúc bảng trong cơ sở dữ liệu.
 
- -Cách thực hiện:
+- Cách thực hiện:
 
 ```
 php artisan migrate
