@@ -4,7 +4,7 @@
 
 ---
 
-## 🎯 Mục đích chính của Migration
+## Mục đích chính của Migration
 
 - **Áp dụng thay đổi cấu trúc:** Tạo bảng mới, thêm/xóa/cập nhật cột, tạo/chỉnh sửa ràng buộc, index, v.v.  
 - **Cập nhật dữ liệu:** Chuyển đổi giá trị dữ liệu cũ sang định dạng mới, di chuyển dữ liệu giữa các bảng.  
@@ -13,7 +13,7 @@
 
 ---
 
-## ⚙️ Quá trình Migration điển hình
+## Quá trình Migration điển hình
 
 1. Nhà phát triển tạo một **file migration mới** mô tả các thay đổi cần thực hiện (ví dụ: thêm một cột mới).  
 2. File migration này được **kiểm tra và commit** vào hệ thống quản lý phiên bản (như Git).  
@@ -128,7 +128,7 @@ Bước 3: db:seed
 ```
 php artisan db:seed
 ```
-📜 Tóm tắt lệnh
+ Tóm tắt lệnh
 
 # 1. Tạo/Thiết lập khóa ứng dụng
 php artisan key:generate
